@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "snapshots": [
+    {
+      "measured_at": "2026-12-30T14:01:40.766Z",
+      "downloads": 106,
+      "stars": 0,
+      "releases": [
+        {
+          "id": 501071339,
+          "title": "The Smurfs – Dreams",
+          "downloads": 59
+        },
+        {
+          "id": 501283124,
+          "title": "It Takes Two",
+          "downloads": 12
+        },
+        {
+          "id": 503661642,
+          "title": "Alan Wake 2",
+          "downloads": 35
+        }
+      ],
+      "deploy_status": "success"
+    }
+  ]
+}
