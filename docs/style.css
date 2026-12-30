@@ -75,3 +75,33 @@ body{background:radial-gradient(ellipse at 100% 42%,#32214050,transparent 42%),v
 .itt .game-art-title,.job .game-art-title{text-shadow:0 2px 6px #000}
 .art-credit{position:absolute;top:12px;right:12px;padding:4px 8px;border-radius:4px;background:#14101ddf;color:#f4f1f8;font-size:10px;font-weight:600;letter-spacing:.25px}
 .download-art-credit{display:block;color:var(--muted,#b9b4c3);font-size:12px;margin:-12px 0 12px}
+
+/* News front page */
+.news-front{padding:42px 0 42px;background:radial-gradient(ellipse at 9% 0%,#2c1939 0%,transparent 55%),var(--bg);border-bottom:1px solid #ffffff0f;scroll-margin-top:12px}
+.news-masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
+.news-masthead h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;line-height:1.1;font-weight:850}
+.news-masthead h2 em,.news-lead h3 em{font-style:normal;color:var(--orange)}
+.news-masthead p{font-size:14px;margin-top:8px}
+.news-quick-link,.news-link{font-weight:730;font-size:14px;color:#ffad7d;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffad7d65}
+.news-quick-link:hover,.news-link:hover{color:#fff}
+.news-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.news-lead{position:relative;overflow:hidden;border:1px solid #9d648a80;border-radius:14px;min-height:360px;background:linear-gradient(110deg,#18101fee,#27192df2 68%,#392139bd),url(hero.png) center/cover;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 40px #0003}
+.news-lead-content{padding:clamp(24px,4vw,46px)}
+.news-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.news-tag{font-size:11px;font-weight:800;letter-spacing:.35px;color:#251625;background:#ffb589;padding:4px 9px;border-radius:5px}
+.news-tag.release{background:#83dfac;color:#14251e}.news-tag.tip{background:#cbb6f7;color:#241834}
+.news-lead h3{font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1.08;letter-spacing:-.05em;margin:19px 0 14px;font-weight:850}
+.news-lead p{font-size:16px;line-height:1.7;color:#dfd3e2;max-width:65ch}
+.news-details{margin-top:20px}.news-details summary{cursor:pointer;display:list-item;width:fit-content;color:#ffad7d;font-weight:750;font-size:14px;padding:8px 0}.news-details summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}.news-details p{margin:12px 0;font-size:14px}
+.news-state{margin-top:24px;padding-top:16px;border-top:1px solid #ffffff18;display:flex;align-items:center;gap:8px;color:#f5cca0;font-size:13px;font-weight:650}.news-state i{width:8px;height:8px;border-radius:50%;background:#ffbb77;box-shadow:0 0 14px #ffbb7760}
+.news-secondary{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.news-card{border:1px solid #ffffff20;background:var(--panel);border-radius:12px;overflow:hidden;display:flex;align-items:stretch}
+.news-card-alan img{width:38%;height:auto;object-fit:cover;min-width:0;object-position:58% center}
+.news-card-content{padding:19px 20px;flex:1;min-width:0}
+.news-card h3{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.3;margin:10px 0 7px;letter-spacing:-.02em}
+.news-card p{font-size:13px;line-height:1.6;margin-bottom:12px}
+.news-card-tip{background:linear-gradient(115deg,#23182c,#191622);border-left:3px solid #bca3ef}
+.navlinks a.news-nav{color:#ffad7d;font-weight:800}
+@media(min-width:981px){.navlinks{gap:clamp(12px,1.7vw,25px)}}
+@media(max-width:850px){.news-layout{grid-template-columns:1fr}.news-secondary{grid-template-columns:1fr 1fr;grid-template-rows:auto}.news-card-alan{flex-direction:column}.news-card-alan img{width:100%;height:130px}.news-card-tip{align-items:center}.news-lead{min-height:0}}
+@media(max-width:600px){.news-front{padding:28px 0}.news-masthead{align-items:flex-start;flex-direction:column;gap:10px}.news-secondary{grid-template-columns:1fr}.news-card-alan{flex-direction:row}.news-card-alan img{width:35%;height:auto}.news-card-content{padding:15px}.news-lead-content{padding:23px}.news-lead h3{font-size:2rem}.news-lead p{font-size:15px}}
