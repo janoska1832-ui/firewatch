@@ -1,0 +1,44 @@
+(function(root){
+'use strict';
+const base='https://github.com/janoska1832-ui/firewatch';
+const links={alan:base+'/releases/tag/PPSA02572',itt:base+'/releases/tag/ppsa02342-v01.700-hu1',smurfs:base+'/releases/tag/ppsa21607-v01.002-hu1',releases:base+'/releases',repo:base,feedback:base+'/issues'};
+const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const reply=(text,url,label)=>({text,url,label});
+function answer(question){
+ const q=norm(question);
+ const alan=/alan|wake|ppsa02572/.test(q),itt=/takes\s*two|ppsa02342|ppsa02343|\bitt\b/.test(q),smurfs=/smurf|torp|ppsa21607/.test(q);
+ if(/jatekfordito|pak editor|unity assets|forras\s*kod|api\s*kulcs|hogyan.*keszult/.test(q))return reply('A Firewatch saját fejlesztésű eszközeiről a Programok résznél olvashatsz. A belső fejlesztői fájlokhoz és a fordítás készítői munkafolyamatához nem adok hozzáférést.','#eszkozok','Programok');
+ if(/hiba|nem mukod|nem indul|osszeom|sikertelen|visszaall|hiba\s*kod/.test(q))return reply('Ellenőrizd a játékazonosítót, régiót és verziót, valamint a kiadás útmutatóját. Ha hiba történt, ne folytasd a fájlcserét; használd a saját biztonsági másolatodat. Visszajelzéshez írd le a játékot, verziót és a pontos hibaüzenetet. Ne küldj személyes adatot.',links.feedback,'Hibajelzés a GitHubon');
+ if(/tamogat|csillag|star|megoszt|nepszerusit|adomany/.test(q))return reply('A magyarítások ingyenesek. Adj egy csillagot a GitHub-projektnek a Star gombbal, vagy oszd meg a Firewatch Northlight weboldalát. Köszönjük a támogatást!',links.repo,'GitHub-projekt és Star');
+ if(/vizjel|masolas|ingyen|fizet|elad|szerzo|jog|ujjlenyomat/.test(q))return reply('A nyilvános magyarítások ingyenesek. Kérünk, ne értékesítsd és ne tüntesd fel őket saját munkádként. Az Alan Wake 2 v1.5 kiadás leírása tájékoztat a Firewatch Northlight vízjelről és az integritásellenőrzésről.',links.alan,'Alan Wake 2 kiadási tudnivalók');
+ if(/szinkron|hang|dubbing/.test(q))return reply('Az It Takes Two nyilvános Firewatch-kiadása saját magyar feliratot tartalmaz, magyar szinkront nem. A többi kiadás pontos tartalmát mindig a kiadási leírásban ellenőrizd.',links.itt,'It Takes Two kiadás');
+ if(/job simulator|ppsa10146/.test(q))return reply('A Job Simulator magyar feliratprojekt fejlesztés alatt van. Nyilvános letöltés jelenleg nincs igazolva. Az aktuális állapot a Magyarítások résznél követhető.','#magyaritasok','Játékprojektek');
+ if(/firmware|kompatibil|verzio|regio|melyik|ps5|teszt/.test(q)&&!(/letolt|telepit|download/.test(q))){
+  if(itt)return reply('It Takes Two: PPSA02342, v01.700.000. A kiadási leírásban található kompatibilitási információt ellenőrizd; más verzióra nem adunk garanciát.',links.itt,'Kompatibilitás és útmutató');
+  if(smurfs)return reply('The Smurfs – Dreams: PPSA21607 – EUR, v01.002. Csak az egyező kiadáshoz használd a magyarítást.',links.smurfs,'Kompatibilitás és útmutató');
+  return reply('Alan Wake 2: PPSA02572 – EUR, v01.200.009. A kiinduló magyarított nyelvi fájlok PS5 13.60 firmware-en tesztelve voltak. A jelenlegi vízjeles telepítő teljes ellenőrzése még hátravan. Más verzióra nem adunk garanciát.',links.alan,'Alan Wake 2 kiadás');
+ }
+ if(/telepit|install|pkg|hogyan|zip|kicsomag/.test(q)){
+  if(alan)return reply('Alan Wake 2: csomagold ki a magyarítást, indítsd el a Firewatch.exe fájlt, olvasd el a tájékoztatót, válaszd ki a saját kibontott játékod főmappáját, és kövesd a telepítő útmutatóját. A jelenlegi telepítő teljes tesztje még hátravan. Előtte készíts biztonsági mentést.',links.alan,'Teljes telepítési útmutató');
+  if(itt||smurfs)return reply('A saját, jogszerűen beszerzett játékhoz tartozó, egyező verziójú magyarítást csomagold ki, olvasd el a kiadási útmutatót, és csak biztonsági mentés után indítsd a mellékelt telepítőt.',itt?links.itt:links.smurfs,'Teljes telepítési útmutató');
+  return reply('Válaszd ki a játékodhoz tartozó magyarítást, ellenőrizd az azonosítót és a verziót, készíts biztonsági mentést, majd kövesd az adott kiadás telepítési útmutatóját. Az egyes játékok telepítői eltérhetnek. Melyik játékhoz szeretnél segítséget?','#letoltesek','Letöltések és útmutatók');
+ }
+ if(alan)return reply('Az Alan Wake 2 PS5 magyarítása elérhető! Firewatch Northlight v1.5, PPSA02572 – EUR, v01.200.009. A letöltés és a részletes telepítési tájékoztató a GitHub-kiadásban található.',links.alan,'Alan Wake 2 – magyarítás');
+ if(itt)return reply('Az It Takes Two PS5 magyar felirata elérhető. A kiadás nem tartalmaz magyar szinkront. Az útmutató és a csomag itt található:',links.itt,'It Takes Two – magyarítás');
+ if(smurfs)return reply('A The Smurfs – Dreams PS5 magyar felirata elérhető. A támogatott verzió: PPSA21607 – EUR, v01.002.',links.smurfs,'The Smurfs – Dreams – magyarítás');
+ if(/letolt|download|jatek|magyaritas|elérhet|elerhet|kiadas/.test(q))return reply('A nyilvános magyarításokat a Letöltések részben találod. Jelenleg az Alan Wake 2, It Takes Two és The Smurfs – Dreams kiadása érhető el. A lista a GitHubról frissül.','#letoltesek','Összes letöltés');
+ if(/kapcsolat|visszajel|uzenet|firewatch|ki vagy/.test(q))return reply('Én a Firewatch Northlight helyi útmutató-asszisztense vagyok, nem élő ügyfélszolgálat. A készítőnek a GitHub Issues felületén küldhetsz visszajelzést.',links.feedback,'Visszajelzés küldése');
+ if(/^(szia|hello|helo|jo napot)[!. ]*$/.test(q))return reply('Szia! Melyik magyarítás érdekel? Írd be a játék nevét, vagy válassz egy gyakori kérdést.');
+ return reply('Erre a kérdésre nincs biztos válaszom. A kiadások, kompatibilitás, telepítési útmutatók és támogatás témájában tudok segíteni. Ha új vagy összetett kérdésed van, küldj visszajelzést a GitHubon.',links.feedback,'GitHub-visszajelzés');
+}
+if(typeof module==='object'&&module.exports){module.exports={answer};return;}
+const launcher=document.getElementById('nl-launch'),panel=document.getElementById('nl-panel'),close=document.getElementById('nl-close'),form=document.getElementById('nl-form'),input=document.getElementById('nl-input'),log=document.getElementById('nl-log');
+if(!launcher||!panel||!close||!form||!input||!log)return;
+function toggle(open){panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));if(open){close.focus();log.scrollTop=log.scrollHeight;}else launcher.focus();}
+function addMessage(text,type,url,label){const el=document.createElement('div');el.className='nl-message '+(type==='user'?'nl-user':'nl-bot');el.textContent=text;if(url){const a=document.createElement('a');a.href=url;a.textContent=label||'Megnyitás';if(url.startsWith('https://')){a.target='_blank';a.rel='noopener';}else a.addEventListener('click',()=>{toggle(false);});el.append(a);}log.append(el);while(log.children.length>25)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;}
+function ask(value){const question=String(value).trim().slice(0,240);if(!question)return;addMessage(question,'user');const response=answer(question);addMessage(response.text,'bot',response.url,response.label);input.value='';}
+launcher.addEventListener('click',()=>toggle(panel.hidden));close.addEventListener('click',()=>toggle(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&panel.contains(document.activeElement)){e.preventDefault();toggle(false);}});
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.focus();});
+document.querySelectorAll('[data-nl-question]').forEach(button=>button.addEventListener('click',()=>ask(button.dataset.nlQuestion)));
+})(typeof globalThis!=='undefined'?globalThis:this);

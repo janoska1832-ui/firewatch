@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100d17"><meta name="description" content="Firewatch Northlight – magyar játékfeliratok és független magyarítási projektek. Magyarul életre kel a történet.">
 <title>Firewatch Northlight | Magyarítási műhely</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261230-2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261230-assistant1">
 </head>
 <body>
 <header class="topbar"><nav class="wrap nav" aria-label="Fő navigáció"><a class="brand" href="#kezdolap"><span class="brandmark" aria-hidden="true">F<span>W</span></span><span>FIREWATCH<small>NORTHLIGHT</small></span></a><button class="menu" aria-label="Menü megnyitása" aria-expanded="false">Menü</button><div class="navlinks"><a href="#magyaritasok">Magyarítások</a><a href="#letoltesek">Letöltések</a><a href="#eszkozok">Programok</a><a href="#frissitesek">Frissítések</a><a href="#rolam">Rólam</a></div><a class="nav-cta" id="github-link" href="https://github.com/janoska1832-ui/firewatch" target="_blank" rel="noopener">GitHub</a></nav></header>
@@ -34,4 +34,15 @@
 <footer><div class="wrap footer"><a class="brand" href="#kezdolap"><span class="brandmark">F<span>W</span></span><span>FIREWATCH<small>NORTHLIGHT</small></span></a><p>Független rajongói projekt. Nem hivatalos PlayStation- vagy játékfejlesztői oldal.</p><span>© 2026 Firewatch Northlight</span></div></footer>
 <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="close" aria-label="Bezárás">×</button><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><ul id="dialog-points"></ul><div id="dialog-note" class="dialog-note"></div><button class="button secondary close-action">Vissza a projektekhez</button></div></dialog>
 <script src="site-config.js?v=20261230-2"></script><script src="release-core.js?v=20261230-2"></script><script src="app.js?v=20261230-2"></script><script src="downloads.js?v=20261230-2"></script>
+<div class="nl-assistant" id="nl-assistant">
+  <button class="nl-launch" id="nl-launch" type="button" aria-expanded="false" aria-controls="nl-panel"><span class="nl-launch-icon" aria-hidden="true">✦</span><span>Northlight Assistant<small>Segíthetek?</small></span></button>
+  <aside class="nl-panel" id="nl-panel" aria-labelledby="nl-title" hidden>
+    <header class="nl-head"><span class="nl-emblem" aria-hidden="true">✦</span><div><h2 id="nl-title">Northlight Assistant</h2><p>Firewatch • Magyarítási útmutató</p></div><button id="nl-close" type="button" aria-label="Asszisztens bezárása">×</button></header>
+    <div id="nl-log" class="nl-log" role="log" aria-live="polite" aria-label="Beszélgetés"><div class="nl-message nl-bot">Szia! Segítek megtalálni a magyarításokat, ellenőrizni a kompatibilitást, és értelmezni a telepítési útmutatókat. Mit szeretnél tudni?</div></div>
+    <div class="nl-quick" aria-label="Gyakori kérdések"><button type="button" data-nl-question="Hol tölthetem le az Alan Wake 2 magyarítását?">Alan Wake 2</button><button type="button" data-nl-question="Melyik PS5 verzióval kompatibilis?">Kompatibilitás</button><button type="button" data-nl-question="Hogyan telepítsem a magyarítást?">Telepítés</button><button type="button" data-nl-question="Hogyan támogathatom a projektet?">Támogatás</button></div>
+    <form class="nl-form" id="nl-form"><input id="nl-input" type="text" maxlength="240" autocomplete="off" placeholder="Kérdezz magyarul…" aria-label="Kérdés a magyarításokról" required><button type="submit" aria-label="Kérdés elküldése">↑</button></form>
+    <p class="nl-disclosure">Automatikus, helyi útmutató – nem élő AI-chat. A kérdéseket nem menti és nem küldi el.</p>
+  </aside>
+</div>
+<script src="northlight-assistant.js?v=1"></script>
 </body></html>
