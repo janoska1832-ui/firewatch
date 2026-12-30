@@ -18,7 +18,7 @@ function render(releases){
   const card=create('article','','download-card');
   if(r.cover_url){const img=create('img','','download-cover');img.alt=r.title+' – borító';img.src=r.cover_url;img.loading='lazy';img.addEventListener('error',()=>img.remove());card.append(img);}
   card.append(create('span','Letölthető','status available'),create('h3',r.title),create('span',[r.platform,r.game_id,r.version].filter(Boolean).join(' · '),'version'));
-  if(r.description)card.append(create('p',r.description));
+  if(r.description){const description=create('details');description.append(create('summary','Kiadási leírás és tudnivalók'),create('p',r.description));card.append(description);}
   card.append(create('p','Készítő: '+r.author+' · ZIP · '+sizeLabel(r.file_size)+(r.download_count===null?'':' · '+fmt.format(r.download_count)+' letöltés'),'download-meta'));
   const detail=create('details');detail.append(create('summary','Telepítési útmutató'),create('p',r.instructions||'Olvasd el a csomaghoz mellékelt útmutatót.'));
   if(r.file_hash)detail.append(create('p','SHA-256: '+r.file_hash,'digest'));card.append(detail);
