@@ -31,15 +31,21 @@
   const meta={game_id:'',version:'',platform:'',author:'',description:'',instructions:''};
   const labels={'játékazonosító':'game_id','játékverzió':'version','platform':'platform','készítő':'author','leírás':'description','telepítés':'instructions','telepítési útmutató':'instructions'};
   let field='description';const text=typeof body==='string'?body.slice(0,20000):'';
-  for(let line of text.replace(/\r/g,'').split('\n')){
-   const match=line.match(/^\s*(?:#{1,6}\s*)?(?:\*\*)?([^:*#]+?)(?:\*\*)?\s*:\s*(?:\*\*)?(.*)$/);
+  for(let raw of text.replace(/\r/g,'').split('\n')){
+   const heading=raw.match(/^\s*#{1,6}\s+(.+)$/);
+   const line=raw.replace(/^\s*[-*+]\s+/,'').replace(/\*\*/g,'').trim();
+   const match=line.match(/^([^:]+):\s*(.*)$/);
    if(match&&labels[match[1].trim().toLowerCase()]){
-    field=labels[match[1].trim().toLowerCase()];meta[field]=match[2].trim();
-   } else if(/^\s*#{1,6}\s+(leírás|telepítés|telepítési útmutató)\s*$/i.test(line)){
-    field=labels[line.replace(/^\s*#{1,6}\s+/,'').trim().toLowerCase()];
-   }else if(field==='description'||field==='instructions'){
+    const label=labels[match[1].trim().toLowerCase()];
+    meta[label]=match[2].trim();field=label==='instructions'?'instructions':'description';
+   }else if(heading){
+    const title=heading[1].replace(/^[^\p{L}\p{N}]+/u,'').trim();
+    const key=labels[title.toLowerCase()];
+    field=key==='instructions'?'instructions':'description';
+    if(!key)meta.description+=(meta.description?'\n':'')+title;
+   }else{
     meta[field]+=(meta[field]?'\n':'')+line;
-   }else if(line.trim()){field='description';meta.description+=(meta.description?'\n':'')+line;}
+   }
   }
   for(const key of Object.keys(meta))meta[key]=meta[key].trim();
   return meta;
@@ -48,12 +54,12 @@
   if(!release||release.draft||release.prerelease||!Array.isArray(release.assets)||typeof release.name!=='string')return [];
   const metadata=plainMetadata(release.body);
   const assets=release.assets.filter(a=>a&&a.state==='uploaded'&&typeof a.name==='string'&&safeAssetUrl(a.browser_download_url,cfg));
-  const cover=assets.find(a=>/^cover\.(png|jpe?g|webp)$/i.test(a.name));
+  const cover=assets.find(a=>/^cover\.(png|jpe?g|webp)$/i.test(a.name))||assets.find(a=>/^designer\.(png|jpe?g|webp)$/i.test(a.name));
   return assets.filter(a=>/\.zip$/i.test(a.name)&&!/(keszito|creator|source[-_]?code)/i.test(a.name)&&Number.isFinite(a.size)&&a.size>0).map(a=>({
    id:a.id,title:release.name.trim()||release.tag_name,tag:release.tag_name,
-   game_id:metadata.game_id,version:metadata.version||release.tag_name,platform:metadata.platform,author:metadata.author||'A kiadás készítője – lásd a GitHub leírását',
+   game_id:metadata.game_id,version:metadata.version||release.tag_name,platform:metadata.platform,author:metadata.author||(metadata.description.includes('Firewatch Northlight')?'Firewatch Northlight':release.author?.login)||'A kiadás készítője – lásd a GitHub leírását',
    description:metadata.description,instructions:metadata.instructions,
-   file_name:a.name,file_size:a.size,file_hash:typeof a.digest==='string'&&/^sha256:[a-f0-9]{64}$/i.test(a.digest)?a.digest.slice(7):'',
+   file_name:a.name,file_size:a.size,download_count:Number.isSafeInteger(a.download_count)&&a.download_count>=0?a.download_count:null,file_hash:typeof a.digest==='string'&&/^sha256:[a-f0-9]{64}$/i.test(a.digest)?a.digest.slice(7):'',
    cover_url:cover?safeAssetUrl(cover.browser_download_url,cfg):null,url:safeAssetUrl(a.browser_download_url,cfg),
    published_at:release.published_at
   }));
