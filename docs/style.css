@@ -69,8 +69,8 @@ body{background:radial-gradient(ellipse at 100% 42%,#32214050,transparent 42%),v
 @media(max-width:700px){.gallery-grid{grid-template-columns:1fr;gap:13px}.featured .game-art{min-height:215px}.latest-release-label{font-size:10px;right:10px;top:16px}.gallery-link{align-self:flex-start}.gallery-dialog-inner{padding:7px}.gallery-close{right:12px;top:12px}.gallery-controls{padding-top:8px}}
 
 /* Original project illustrations */
-.game-art.itt{background:linear-gradient(0deg,#1d1421e8,transparent 69%),url(assets/itt-illustration.webp) center 48%/cover,#4c263f}
-.game-art.job{background:linear-gradient(0deg,#102524e8,transparent 69%),url(assets/job-illustration.webp) center 48%/cover,#1d4444}
+.game-art.itt{background:linear-gradient(0deg,#1d1421e8,transparent 69%),none center 48%/cover,#4c263f}
+.game-art.job{background:linear-gradient(0deg,#102524e8,transparent 69%),none center 48%/cover,#1d4444}
 .game-art.itt::before,.game-art.itt::after,.game-art.job::before,.game-art.job::after{display:none}
 .itt .game-art-title,.job .game-art-title{text-shadow:0 2px 6px #000}
 .art-credit{position:absolute;top:12px;right:12px;padding:4px 8px;border-radius:4px;background:#14101ddf;color:#f4f1f8;font-size:10px;font-weight:600;letter-spacing:.25px}
@@ -217,3 +217,53 @@ dialog::backdrop{backdrop-filter:none}.dialog-note,.close-action{background:#2b2
 @media(min-width:851px) and (max-width:1050px){.nav{gap:14px}.navlinks{gap:11px;font-size:12px}.brand{font-size:15px}.brandmark{width:36px;height:36px}}
 @media(max-width:850px){.nav{height:66px}.navlinks{background:#1b1c18;border-color:var(--line)}.news-layout{grid-template-columns:1fr;gap:24px}.news-secondary{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.news-more{column-gap:20px}.news-front{padding-top:26px}.hero-inner{flex-wrap:wrap;gap:14px}.hero .actions{justify-content:flex-start;flex-wrap:wrap}.hero-content{flex-basis:100%}.summary>div:first-child{padding-left:17px}}
 @media(max-width:600px){.news-masthead{align-items:flex-start;gap:12px;margin-bottom:14px}.news-lead-content{padding:20px}.news-lead h3{font-size:2rem}.news-lead p{font-size:15px}.news-secondary,.news-more{grid-template-columns:1fr}.news-secondary .news-card-content,.news-more .news-card-content{padding:17px 0}.news-more{margin-top:16px}.news-more .news-card-alan img{width:34%}.news-more .news-card-alan{gap:12px}.news-more .news-card-alan h3{font-size:1.2rem}.hero-inner{padding-top:22px;padding-bottom:22px}.hero .actions{flex-direction:row;align-items:center}.hero .button{padding:10px 12px}.hero-vote{padding-left:0}.section{padding-top:39px}.summary>div{border-color:var(--line)}.summary{padding:0}.summary>div:first-child{padding-left:17px}.community-inner{padding:18px}.nl-launch{padding:8px 10px}.poll-embed>summary{padding:12px 15px}}
+
+/* Project directory: real screenshots, no mock cover art. */
+.brandmark{width:37px;height:37px;font-size:21px;letter-spacing:-2px}.brandmark span{transform:none}
+.news-lead{background:transparent;border-top-color:var(--orange)}
+.news-lead-content{padding:24px 12px 24px 0}
+.news-lead h3{max-width:22ch}
+.news-lead p{max-width:64ch}
+.news-lead .news-meta,.news-card .news-meta{font-size:12px}
+.news-tag,.news-tag.release,.news-tag.tip,.news-tag.jailbreak{font-size:11px;letter-spacing:.04em}
+.hero{background:transparent}
+.hero-inner{padding-top:20px;padding-bottom:20px}
+.summary{grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px}
+.game-grid{display:block;border-top:1px solid var(--line)}
+.game-card,.game-card.featured{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;overflow:visible}
+.game-card:hover{border-color:var(--line)}
+.game-card.featured{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px;padding:22px 0;align-items:center}
+.featured .game-art.alan,.featured .game-art{padding:0;min-height:0;height:auto;background:none;display:block}
+.featured .game-art img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block}
+.featured .game-body{padding:0}
+.game-card:not(.featured) .game-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(160px,auto);grid-template-areas:"status description actions" "title code actions";column-gap:20px;align-items:center;padding:18px 0}
+.game-card:not(.featured) .status{grid-area:status;margin-bottom:3px}
+.game-card:not(.featured) h3{grid-area:title;font-size:20px}
+.game-card:not(.featured) .game-body>p{grid-area:description;font-size:14px;min-height:0;margin:0}
+.game-card:not(.featured) .meta{grid-area:code;padding:0;border:0;margin:4px 0 0}
+.game-card:not(.featured) .game-body>.detail,.project-actions{grid-area:actions;justify-self:end}
+.project-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.project-actions .detail,.game-card:not(.featured) .game-body>.detail{width:auto;padding:10px 12px;font-size:13px}
+.game-card:not(.featured) .card-download{grid-column:3;justify-self:end;margin-top:8px}
+.game-card[hidden]{display:none!important}
+.tool-grid{gap:0 28px;border-top:1px solid var(--line)}
+.tool-card{border:0;border-bottom:1px solid var(--line);background:transparent;padding:20px 0}
+.tool-card:hover{border-color:var(--line)}.tool-top{justify-content:flex-start;margin:0 0 9px}
+.tool-card .version{border:0;padding:0;color:var(--muted);font-size:12px;background:none}
+.tool-card ul{margin-bottom:13px}.tool-card li{padding:2px 0}
+.download-list{display:block;border-top:1px solid var(--line);margin-top:17px}
+.download-card{background:transparent;border:0;border-bottom:1px solid var(--line);padding:22px 0;display:flow-root}
+.download-card .download-cover{float:right;max-width:28%;width:180px;height:auto;max-height:160px;aspect-ratio:16/10;object-fit:contain;margin:0 0 12px 18px;border-radius:0}
+.download-card .download-actions{clear:both}
+.download-card .download-meta{margin-top:12px}.download-card h3{font-size:23px}
+.download-card .version{border:0;padding:0;background:none;color:var(--muted)}
+.download-card .status{margin-bottom:0}
+.notice{border:0;border-left:2px solid var(--orange);background:transparent;padding:8px 12px;margin:12px 0 0}
+.notice-mark{display:none}
+.community-inner{padding:18px 0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.community h2{font-size:1.55rem}
+.about-aside{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;min-height:0;align-items:flex-start;text-align:left;padding:10px 24px}
+.nl-launch{font-size:12px;background:#1f201b;border-color:#575a4d;box-shadow:none}
+.nl-launch-icon{width:23px;height:23px;font-size:16px;background:transparent;color:var(--orange);border:1px solid #777a6b}
+@media(max-width:850px){.news-lead-content{padding:18px 0 22px}.news-lead h3{max-width:none}.game-card:not(.featured) .game-body{grid-template-columns:1fr 1fr;grid-template-areas:"status actions" "title actions" "description description" "code code";row-gap:5px}.game-card:not(.featured) .card-download{grid-column:2}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.game-card.featured{display:flex;flex-direction:column;align-items:stretch;gap:14px}.featured .game-art.alan,.featured .game-art{min-height:0;height:auto}.game-card:not(.featured) .game-body{display:block}.game-card:not(.featured) .game-body>p{margin-top:7px}.game-card:not(.featured) .meta{margin:8px 0 12px}.project-actions{justify-content:flex-start}.tool-grid{display:block}.download-card .download-cover{width:110px;max-width:33%;margin-left:10px}.download-card h3{font-size:20px}.about-aside{border-left:0;border-top:1px solid var(--line);padding:14px 0}.summary{border-top:0}.news-front{padding-bottom:22px}}
