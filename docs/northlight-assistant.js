@@ -7,15 +7,15 @@ const reply=(text,url,label)=>({text,url,label});
 function answer(question){
  const q=norm(question);
  const alan=/alan|wake|ppsa02572/.test(q),itt=/takes\s*two|ppsa02342|ppsa02343|\bitt\b/.test(q),smurfs=/smurf|torp|ppsa21607/.test(q);
- if(/jatekfordito|pak editor|unity assets|forras\s*kod|api\s*kulcs|hogyan.*keszult/.test(q))return reply('A Firewatch saját fejlesztésű eszközeiről a Programok résznél olvashatsz. A belső fejlesztői fájlokhoz és a fordítás készítői munkafolyamatához nem adok hozzáférést.','#eszkozok','Programok');
+ if(/jatekfordito|pak editor|unity assets|forras\s*kod|api\s*kulcs|hogyan.*keszult/.test(q))return reply('A saját programok leírása a Programok menüpontban van. A belső fejlesztői fájlok nem nyilvánosak.','#eszkozok','Programok');
  if(/hiba|nem mukod|nem indul|osszeom|sikertelen|visszaall|hiba\s*kod/.test(q))return reply('Ellenőrizd a játékazonosítót, régiót és verziót, valamint a kiadás útmutatóját. Ha hiba történt, ne folytasd a fájlcserét; használd a saját biztonsági másolatodat. Visszajelzéshez írd le a játékot, verziót és a pontos hibaüzenetet. Ne küldj személyes adatot.',links.feedback,'Hibajelzés a GitHubon');
  if(/tamogat|csillag|star|megoszt|nepszerusit|adomany/.test(q))return reply('A magyarítások ingyenesek. Adj egy csillagot a GitHub-projektnek a Star gombbal, vagy oszd meg a Firewatch Northlight weboldalát. Köszönjük a támogatást!',links.repo,'GitHub-projekt és Star');
  if(/vizjel|masolas|ingyen|fizet|elad|szerzo|jog|ujjlenyomat/.test(q))return reply('A nyilvános magyarítások ingyenesek. Kérünk, ne értékesítsd és ne tüntesd fel őket saját munkádként. Az Alan Wake 2 v1.5 kiadás leírása tájékoztat a Firewatch Northlight vízjelről és az integritásellenőrzésről.',links.alan,'Alan Wake 2 kiadási tudnivalók');
  if(/szavaz|javaslat|kovetkezo jatek/.test(q))return reply('Szavazz a következő PS5-magyarításra, vagy javasolj saját játékot. A szavazás névtelen, nem kell hozzá GitHub-fiók. Több jelöltre is szavazhatsz, az Egyéb mezőben saját ötletet írhatsz.','#szavazas','Közösségi szavazás');
- if(/noob|gep\.monster|townfall|pacific drive/.test(q))return reply('NooB engedélyt adott a saját PC-s AI-szinkronjainak és fordításainak ingyenes PS5-ös portolására, a készítő, a technológia és az AI-hibák feltüntetésével. Silent Hill: Townfall és Pacific Drive a lehetséges projektek; PS5-kiadás még nincs.','#hir-magyar-szinkron-ps5','A teljes hír');
+ if(/n\s*o\s*o\s*b|gep\.monster|townfall|pacific drive/.test(q))return reply('N o o B engedélyt adott a saját PC-s AI-szinkronjainak és fordításainak ingyenes PS5-ös portolására, a készítő, a technológia és az AI-hibák feltüntetésével. Silent Hill: Townfall és Pacific Drive a lehetséges projektek; PS5-kiadás még nincs.','#hir-magyar-szinkron-ps5','A teljes hír');
  if(/szinkron|hang|dubbing/.test(q)){
   if(itt)return reply('Az It Takes Two nyilvános Firewatch-kiadása saját magyar feliratot tartalmaz, magyar szinkront nem. A SzinkronSarok szinkronjára nincs közzétételi engedély.',links.itt,'It Takes Two kiadás');
-  return reply('NooB hozzájárult AI-szinkronjainak ingyenes PS5-ös átültetéséhez. A Silent Hill: Townfall és a Pacific Drive vizsgálata következhet; még nincs bejelentett PS5-szinkronkiadás.','#hir-magyar-szinkron-ps5','Magyar szinkron hírek');
+  return reply('N o o B a saját AI-szinkronjai ingyenes PS5-ös átültetéséhez adott engedélyt. Más készítőkhöz külön engedély kell. A Silent Hill: Townfall és a Pacific Drive vizsgálata következhet; még nincs bejelentett PS5-szinkronkiadás.','#hir-magyar-szinkron-ps5','Magyar szinkron hírek');
  }
  if(/job simulator|ppsa10146/.test(q))return reply('A Job Simulator magyar feliratprojekt fejlesztés alatt van. Nyilvános letöltés jelenleg nincs igazolva. Az aktuális állapot a Magyarítások résznél követhető.','#magyaritasok','Játékprojektek');
  if(/firmware|kompatibil|verzio|regio|melyik|ps5|teszt/.test(q)&&!(/letolt|telepit|download/.test(q))){
@@ -32,9 +32,9 @@ function answer(question){
  if(itt)return reply('Az It Takes Two PS5 magyar felirata elérhető. A kiadás nem tartalmaz magyar szinkront. Az útmutató és a csomag itt található:',links.itt,'It Takes Two – magyarítás');
  if(smurfs)return reply('A The Smurfs – Dreams PS5 magyar felirata elérhető. A támogatott verzió: PPSA21607 – EUR, v01.002.',links.smurfs,'The Smurfs – Dreams – magyarítás');
  if(/letolt|download|jatek|magyaritas|elérhet|elerhet|kiadas/.test(q))return reply('A nyilvános magyarításokat a Letöltések részben találod. Jelenleg az Alan Wake 2, It Takes Two és The Smurfs – Dreams kiadása érhető el. A lista a GitHubról frissül.','#letoltesek','Összes letöltés');
- if(/kapcsolat|visszajel|uzenet|firewatch|ki vagy/.test(q))return reply('Én a Firewatch Northlight helyi útmutató-asszisztense vagyok, nem élő ügyfélszolgálat. A készítőnek a GitHub Issues felületén küldhetsz visszajelzést.',links.feedback,'Visszajelzés küldése');
+ if(/kapcsolat|visszajel|uzenet|firewatch|ki vagy/.test(q))return reply('Ez egy automatikus súgó, nem élő ügyfélszolgálat. Firewatchnak a GitHub hibajelzéseknél írhatsz.',links.feedback,'Visszajelzés küldése');
  if(/^(szia|hello|helo|jo napot)[!. ]*$/.test(q))return reply('Szia! Melyik magyarítás érdekel? Írd be a játék nevét, vagy válassz egy gyakori kérdést.');
- return reply('Erre a kérdésre nincs biztos válaszom. A kiadások, kompatibilitás, telepítési útmutatók és támogatás témájában tudok segíteni. Ha új vagy összetett kérdésed van, küldj visszajelzést a GitHubon.',links.feedback,'GitHub-visszajelzés');
+ return reply('Erre nem találok választ az útmutatóban. Próbáld meg a játék nevét beírni, vagy kérdezz a GitHubon.',links.feedback,'GitHub-visszajelzés');
 }
 if(typeof module==='object'&&module.exports){module.exports={answer};return;}
 const launcher=document.getElementById('nl-launch'),panel=document.getElementById('nl-panel'),close=document.getElementById('nl-close'),form=document.getElementById('nl-form'),input=document.getElementById('nl-input'),log=document.getElementById('nl-log');
