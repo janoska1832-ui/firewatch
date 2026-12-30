@@ -15,20 +15,23 @@ function answer(question){
  if(/n\s*o\s*o\s*b|gep\.monster|townfall|pacific drive/.test(q))return reply('N o o B engedélyt adott a saját PC-s AI-szinkronjainak és fordításainak ingyenes PS5-ös portolására, a készítő, a technológia és az AI-hibák feltüntetésével. A Silent Hill: Townfallhoz ő készítette az AI-szinkront; a Pacific Drive-hoz saját AI-szinkront és új magyar szöveges fordítást jelentett be. A PS5-portokat Firewatch készítené el; még nincs PS5-kiadás.','#hir-magyar-szinkron-ps5','A teljes hír');
  if(/szinkron|hang|dubbing/.test(q)){
   if(itt)return reply('Az It Takes Two nyilvános Firewatch-kiadása saját magyar feliratot tartalmaz, magyar szinkront nem. A SzinkronSarok szinkronjára nincs közzétételi engedély.',links.itt,'It Takes Two kiadás');
+  if(alan||smurfs)return reply('Ehhez a játékhoz jelenleg magyar felirat érhető el a Firewatch oldalán, nem magyar szinkron.',alan?links.alan:links.smurfs,'Magyar felirat');
+  if(/job simulator|ppsa10146/.test(q))return reply('A Job Simulator magyar felirata fejlesztés alatt van; szinkronos kiadás nincs bejelentve.','#magyaritasok','Játékprojektek');
   return reply('N o o B a saját AI-szinkronjai ingyenes PS5-ös átültetéséhez adott engedélyt. Más készítőkhöz külön engedély kell. A Silent Hill: Townfall és a Pacific Drive vizsgálata következhet; még nincs bejelentett PS5-szinkronkiadás.','#hir-magyar-szinkron-ps5','Magyar szinkron hírek');
  }
  if(/job simulator|ppsa10146/.test(q))return reply('A Job Simulator magyar feliratprojekt fejlesztés alatt van. Nyilvános letöltés jelenleg nincs igazolva. Az aktuális állapot a Magyarítások résznél követhető.','#magyaritasok','Játékprojektek');
- if(/firmware|kompatibil|verzio|regio|melyik|ps5|teszt/.test(q)&&!(/letolt|telepit|download/.test(q))){
-  if(itt)return reply('It Takes Two: PPSA02342, v01.700.000. A kiadási leírásban található kompatibilitási információt ellenőrizd; más verzióra nem adunk garanciát.',links.itt,'Kompatibilitás és útmutató');
+ if(/firmware|kompatibil|verzio|regio|teszt|mukodik|ppsa\d+/.test(q)&&!(/letolt|telepit|download/.test(q))){
+  if(itt)return reply('It Takes Two: a kiadás PPSA02342, v01.700.000 néven szerepel. A kiadási leírás PPSA02343 jelölést is említ a tesztelt csomagnál. Ellenőrizd a teljes útmutatót, ne feltételezd, hogy minden régió vagy kiadás egyezik.',links.itt,'Kompatibilitás és útmutató');
   if(smurfs)return reply('The Smurfs – Dreams: PPSA21607 – EUR, v01.002. Csak az egyező kiadáshoz használd a magyarítást.',links.smurfs,'Kompatibilitás és útmutató');
-  return reply('Alan Wake 2: PPSA02572 – EUR, v01.200.009. A kiinduló magyarított nyelvi fájlok PS5 13.60 firmware-en tesztelve voltak. A jelenlegi vízjeles telepítő teljes ellenőrzése még hátravan. Más verzióra nem adunk garanciát.',links.alan,'Alan Wake 2 kiadás');
+  if(alan)return reply('Alan Wake 2: PPSA02572 – EUR, v01.200.009. A kiinduló magyarított nyelvi fájlok PS5 13.60 firmware-en tesztelve voltak. A jelenlegi vízjeles telepítő teljes ellenőrzése még hátravan. Más verzióra nem adunk garanciát.',links.alan,'Alan Wake 2 kiadás');
+  return reply('Melyik játékról van szó? A kompatibilitás játékonként és kiadásonként eltér. Írd be a játék nevét vagy nézd meg a kiadás útmutatóját.','#magyaritasok','Játékok és verziók');
  }
  if(/telepit|install|pkg|hogyan|zip|kicsomag/.test(q)){
   if(alan)return reply('Alan Wake 2: csomagold ki a magyarítást, indítsd el a Firewatch.exe fájlt, olvasd el a tájékoztatót, válaszd ki a saját kibontott játékod főmappáját, és kövesd a telepítő útmutatóját. A jelenlegi telepítő teljes tesztje még hátravan. Előtte készíts biztonsági mentést.',links.alan,'Teljes telepítési útmutató');
   if(itt||smurfs)return reply('A saját, jogszerűen beszerzett játékhoz tartozó, egyező verziójú magyarítást csomagold ki, olvasd el a kiadási útmutatót, és csak biztonsági mentés után indítsd a mellékelt telepítőt.',itt?links.itt:links.smurfs,'Teljes telepítési útmutató');
   return reply('Válaszd ki a játékodhoz tartozó magyarítást, ellenőrizd az azonosítót és a verziót, készíts biztonsági mentést, majd kövesd az adott kiadás telepítési útmutatóját. Az egyes játékok telepítői eltérhetnek. Melyik játékhoz szeretnél segítséget?','#letoltesek','Letöltések és útmutatók');
  }
- if(alan)return reply('Az Alan Wake 2 PS5 magyarítása elérhető! Firewatch Northlight v1.5, PPSA02572 – EUR, v01.200.009. A letöltés és a részletes telepítési tájékoztató a GitHub-kiadásban található.',links.alan,'Alan Wake 2 – magyarítás');
+ if(alan)return reply('Az Alan Wake 2 magyar felirata letölthető. Kiadás: Firewatch Northlight v1.5, PPSA02572 – EUR, v01.200.009. A csomagot és az útmutatót itt találod:',links.alan,'Alan Wake 2 – magyarítás');
  if(itt)return reply('Az It Takes Two PS5 magyar felirata elérhető. A kiadás nem tartalmaz magyar szinkront. Az útmutató és a csomag itt található:',links.itt,'It Takes Two – magyarítás');
  if(smurfs)return reply('A The Smurfs – Dreams PS5 magyar felirata elérhető. A támogatott verzió: PPSA21607 – EUR, v01.002.',links.smurfs,'The Smurfs – Dreams – magyarítás');
  if(/letolt|download|jatek|magyaritas|elérhet|elerhet|kiadas/.test(q))return reply('A nyilvános magyarításokat a Letöltések részben találod. Jelenleg az Alan Wake 2, It Takes Two és The Smurfs – Dreams kiadása érhető el. A lista a GitHubról frissül.','#letoltesek','Összes letöltés');
