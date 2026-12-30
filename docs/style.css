@@ -270,3 +270,7 @@ dialog::backdrop{backdrop-filter:none}.dialog-note,.close-action{background:#2b2
 
 /* Consistent filter and form colours */
 .filter{background:none}.filter button{color:var(--muted)}.filter button.active{background:#3a3b34;color:var(--text)}.download-address{background:#1b1c18;border-color:#575a4d;color:var(--text);border-radius:2px}.download-address:focus{outline:2px solid var(--orange)}.download-card .download-feedback{color:var(--muted)}
+
+/* A mobile launcher should never take half the screen. */
+.nl-mobile-label{display:none}
+@media(max-width:600px){.nl-launch{min-height:44px;padding:8px 10px;gap:6px;max-width:112px}.nl-launch-label{display:none}.nl-mobile-label{display:inline}.nl-assistant{right:10px;bottom:max(10px,env(safe-area-inset-bottom))}.nl-panel{width:calc(100vw - 20px);max-width:390px}.footer{padding-bottom:76px}}
