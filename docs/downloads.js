@@ -44,7 +44,7 @@ function render(releases){
    const status=known.querySelector('.status');status.className='status available';status.replaceChildren(create('i'),document.createTextNode(' Letölthető'));
    const key=known.querySelector('[data-project]')?.dataset.project;
    if(key&&typeof projects!=='undefined'&&projects[key])projects[key].note=key==='alan'?initialCards.find(item=>item.key===key).note:'Közzétett magyarítás elérhető a Letöltések részben. Ellenőrizd a játékverziót és az útmutatót.';
-   if(!known.querySelector('.card-download')){const link=create('a','Letöltés','button primary card-download');link.href=r.url;link.target='_blank';link.rel='noopener';known.querySelector('.game-body').append(link);}
+   if(!known.querySelector('.card-download')&&!known.querySelector('.latest-download')){const link=create('a','Letöltés','button primary card-download');link.href=r.url;link.target='_blank';link.rel='noopener';known.querySelector('.game-body').append(link);}
   }
  }
 }

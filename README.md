@@ -26,6 +26,12 @@
 
 A részletes telepítési útmutatót, kompatibilitási és tesztelési információkat mindig a megfelelő kiadás leírásában találod.
 
+## 📸 Játékképernyők magyar felirattal
+
+[![Alan Wake 2 – magyar felirat](assets/alan-wake-2-01.webp)](https://janoska1832-ui.github.io/firewatch/#kepernyokepek)
+
+[**További játékképernyők és nagyítható galéria a weboldalon »**](https://janoska1832-ui.github.io/firewatch/#kepernyokepek)
+
 ## 🛠️ Fejlesztés alatt
 
 - Job Simulator – magyar feliratprojekt.
