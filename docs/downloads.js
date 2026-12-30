@@ -13,11 +13,10 @@ function render(releases){
  const count=document.querySelector('#download-count');
  const fmt=new Intl.NumberFormat('hu-HU');
  count.textContent=releases.every(r=>r.download_count!==null)?fmt.format(releases.reduce((sum,r)=>sum+r.download_count,0)):'—';
- if(!releases.length){downloadList.append(create('p','Még nincs közzétett, végleges magyarítás. A készülő kiadások állapota a Magyarítások résznél követhető.','download-empty'));return;}
+ if(!releases.length){downloadList.append(create('p','Jelenleg nincs közzétett kiadás.','download-empty'));return;}
  for(const r of releases){
   const card=create('article','','download-card');
-  const fallbackArt=(!r.cover_url&&(/PPSA02342/i.test(r.game_id||'')||normalize(r.title).startsWith('it takes two')))?'assets/itt-illustration.webp':null;
-  if(r.cover_url||fallbackArt){const img=create('img','','download-cover');img.alt=r.title+(fallbackArt?' – hangulati illusztráció':' borítóképe');img.src=r.cover_url||fallbackArt;img.loading='lazy';const caption=fallbackArt?create('span','Hangulati illusztráció','download-art-credit'):null;img.addEventListener('error',()=>{img.remove();caption?.remove();});card.append(img);if(caption)card.append(caption);}
+  if(r.cover_url){const img=create('img','','download-cover');img.alt=r.title+' – borító';img.src=r.cover_url;img.loading='lazy';img.addEventListener('error',()=>img.remove());card.append(img);}
   card.append(create('span','Letölthető','status available'),create('h3',r.title),create('span',[r.platform,r.game_id,r.version].filter(Boolean).join(' · '),'version'));
   if(r.description)card.append(create('p',r.description));
   card.append(create('p','Készítő: '+r.author+' · ZIP · '+sizeLabel(r.file_size)+(r.download_count===null?'':' · '+fmt.format(r.download_count)+' letöltés'),'download-meta'));
@@ -29,8 +28,8 @@ function render(releases){
   const feedback=create('p','','download-feedback');feedback.setAttribute('role','status');feedback.hidden=true;
   const fallback=create('input','','download-address');fallback.type='text';fallback.readOnly=true;fallback.value=r.url;fallback.setAttribute('aria-label','A ZIP közvetlen letöltési címe');fallback.hidden=true;
   function showLink(text){feedback.hidden=false;feedback.textContent=text;fallback.hidden=false;}
-  a.addEventListener('click',()=>showLink('A böngésző kezeli a letöltést. Ha nem indul el, másold a címet egy külön böngészőlapra.'));
-  copy.addEventListener('click',async()=>{showLink('A közvetlen letöltési cím. Illeszd be egy külön böngészőlap címsorába.');try{await navigator.clipboard.writeText(r.url);feedback.textContent='Link másolva.';}catch{fallback.focus();fallback.select();feedback.textContent='Másold a kijelölt címet (Ctrl+C).';}});
+  a.addEventListener('click',()=>showLink('Ha nem indul a letöltés, másold a címet egy új lapra.'));
+  copy.addEventListener('click',async()=>{showLink('Közvetlen letöltési cím:');try{await navigator.clipboard.writeText(r.url);feedback.textContent='Link másolva.';}catch{fallback.focus();fallback.select();feedback.textContent='Másold a kijelölt címet (Ctrl+C).';}});
   fallback.addEventListener('click',()=>fallback.select());
   card.append(actions,feedback,fallback);downloadList.append(card);
   const releaseId=(r.game_id||'').match(/(?:PPSA|CUSA)\d+/i)?.[0]?.toUpperCase();
@@ -45,7 +44,8 @@ function render(releases){
    const status=known.querySelector('.status');status.className='status available';status.replaceChildren(create('i'),document.createTextNode(' Letölthető'));
    const key=known.querySelector('[data-project]')?.dataset.project;
    if(key&&typeof projects!=='undefined'&&projects[key])projects[key].note=key==='alan'?initialCards.find(item=>item.key===key).note:'Közzétett magyarítás elérhető a Letöltések részben. Ellenőrizd a játékverziót és az útmutatót.';
-   if(!known.querySelector('.card-download')&&!known.querySelector('.latest-download')){const link=create('a','Letöltés','button primary card-download');link.href=r.url;link.target='_blank';link.rel='noopener';known.querySelector('.game-body').append(link);}
+   const existing=known.querySelector('.project-download');if(existing)existing.href=r.url;
+   if(!existing&&!known.querySelector('.card-download')&&!known.querySelector('.latest-download')){const link=create('a','Letöltés','button primary card-download');link.href=r.url;link.target='_blank';link.rel='noopener';(known.querySelector('.project-actions')||known.querySelector('.game-body')).append(link);}
   }
  }
 }
