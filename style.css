@@ -67,3 +67,11 @@ body{background:radial-gradient(ellipse at 100% 42%,#32214050,transparent 42%),v
 #gallery-dialog{max-width:min(1120px,96vw);width:100%;padding:0;background:#100d17;border-color:#554363;overflow:visible}.gallery-dialog-inner{position:relative;padding:12px}.gallery-dialog-inner img{width:100%;max-height:76vh;object-fit:contain;display:block;border-radius:7px;background:#0a080e}
 .gallery-close{position:absolute;right:18px;top:18px;background:#100d17dd;border:1px solid #ad89c6;color:white;width:38px;height:38px;border-radius:50%;font-size:25px;line-height:1}.gallery-controls{display:flex;justify-content:center;align-items:center;gap:24px;padding-top:12px;color:#d9c7e4;font-size:13px}.gallery-controls button{width:40px;height:37px;background:#372642;border:1px solid #705484;border-radius:7px;color:white;font-size:19px}.gallery-controls button:hover{background:#53375d}
 @media(max-width:700px){.gallery-grid{grid-template-columns:1fr;gap:13px}.featured .game-art{min-height:215px}.latest-release-label{font-size:10px;right:10px;top:16px}.gallery-link{align-self:flex-start}.gallery-dialog-inner{padding:7px}.gallery-close{right:12px;top:12px}.gallery-controls{padding-top:8px}}
+
+/* Original project illustrations */
+.game-art.itt{background:linear-gradient(0deg,#1d1421e8,transparent 69%),url(assets/itt-illustration.webp) center 48%/cover,#4c263f}
+.game-art.job{background:linear-gradient(0deg,#102524e8,transparent 69%),url(assets/job-illustration.webp) center 48%/cover,#1d4444}
+.game-art.itt::before,.game-art.itt::after,.game-art.job::before,.game-art.job::after{display:none}
+.itt .game-art-title,.job .game-art-title{text-shadow:0 2px 6px #000}
+.art-credit{position:absolute;top:12px;right:12px;padding:4px 8px;border-radius:4px;background:#14101ddf;color:#f4f1f8;font-size:10px;font-weight:600;letter-spacing:.25px}
+.download-art-credit{display:block;color:var(--muted,#b9b4c3);font-size:12px;margin:-12px 0 12px}

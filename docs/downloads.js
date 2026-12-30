@@ -16,7 +16,8 @@ function render(releases){
  if(!releases.length){downloadList.append(create('p','Még nincs közzétett, végleges magyarítás. A készülő kiadások állapota a Magyarítások résznél követhető.','download-empty'));return;}
  for(const r of releases){
   const card=create('article','','download-card');
-  if(r.cover_url){const img=create('img','','download-cover');img.alt=r.title+' borítóképe';img.src=r.cover_url;img.loading='lazy';img.addEventListener('error',()=>img.remove());card.append(img);}
+  const fallbackArt=(!r.cover_url&&(/PPSA02342/i.test(r.game_id||'')||normalize(r.title).startsWith('it takes two')))?'assets/itt-illustration.webp':null;
+  if(r.cover_url||fallbackArt){const img=create('img','','download-cover');img.alt=r.title+(fallbackArt?' – hangulati illusztráció':' borítóképe');img.src=r.cover_url||fallbackArt;img.loading='lazy';const caption=fallbackArt?create('span','Hangulati illusztráció','download-art-credit'):null;img.addEventListener('error',()=>{img.remove();caption?.remove();});card.append(img);if(caption)card.append(caption);}
   card.append(create('span','Letölthető','status available'),create('h3',r.title),create('span',[r.platform,r.game_id,r.version].filter(Boolean).join(' · '),'version'));
   if(r.description)card.append(create('p',r.description));
   card.append(create('p','Készítő: '+r.author+' · ZIP · '+sizeLabel(r.file_size)+(r.download_count===null?'':' · '+fmt.format(r.download_count)+' letöltés'),'download-meta'));
